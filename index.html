@@ -268,7 +268,7 @@ const $=id=>document.getElementById(id);
 const cfg=JSON.parse($('cfg').textContent);
 const sb=supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 let meId=localStorage.getItem('chess:id');
-if(!meId){meId=crypto.randomUUID();localStorage.setItem('chess:id',meId);}
+if(!meId){meId=(crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''));localStorage.setItem('chess:id',meId);}
 let code=null,G=null,ch=null,seat=null,positions,keys,sans,played,sel=null,manualFlip=false,online=new Set(),connState='',pendingPromo=null;
 
 const blank=()=>({gen:0,rev:0,moves:[],white:null,black:null,result:null,offer:null});
